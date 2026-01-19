@@ -7,6 +7,7 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         System.out.println("1 - Dodaj nowego studenta: ");
         System.out.println("2 - Wypisz wszystkich studentow:");
+        System.out.println("3 - Znajdz studenta po imieniu: ");
         int wybor = scanner.nextInt();
         scanner.nextLine();
 
@@ -18,13 +19,16 @@ public class Main {
             scanner.nextLine();
             System.out.println("Podaj date urodzenia studenta: ");
             String dataUrodzenia = scanner.nextLine();
-
             Student student = new Student(imie, wiek, dataUrodzenia);
             service.zapiszStudenta(student);
             System.out.println("Dodano studenta");
         } else if (wybor == 2) {
             System.out.println("Lista studentow:");
             service.wypiszStudentow();
+        } else if (wybor == 3) {
+            System.out.println("Podaj imie studenta do wyszukania: ");
+            String imie = scanner.nextLine();
+            service.findStudentByName(imie);
         } else {
             System.out.println("Niepoprawny wybor");
         }
