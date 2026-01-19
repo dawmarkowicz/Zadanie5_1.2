@@ -1,9 +1,33 @@
-import java.util.List;
+import java.util.Scanner;
 
 public class Main {
-  public static void main(String[] args) {
-    Service service = new Service();
-    List<Student> studenci = service.pobierzStudentow();
-    System.out.println("Liczba studentow: " + studenci.size());
-  }
+    public static void main(String[] args) {
+        Service service = new Service();
+
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("1 - Dodaj nowego studenta: ");
+        System.out.println("2 - Wypisz wszystkich studentow:");
+        int wybor = scanner.nextInt();
+        scanner.nextLine();
+
+        if (wybor == 1) {
+            System.out.println("Podaj imie studenta: ");
+            String imie = scanner.nextLine();
+            System.out.println("Podaj wiek studenta: ");
+            int wiek = scanner.nextInt();
+            scanner.nextLine();
+            System.out.println("Podaj date urodzenia studenta: ");
+            String dataUrodzenia = scanner.nextLine();
+
+            Student student = new Student(imie, wiek, dataUrodzenia);
+            service.zapiszStudenta(student);
+            System.out.println("Dodano studenta");
+        } else if (wybor == 2) {
+            System.out.println("Lista studentow:");
+            service.wypiszStudentow();
+        } else {
+            System.out.println("Niepoprawny wybor");
+        }
+        scanner.close();
+    }
 }

@@ -1,11 +1,27 @@
 public class Student {
-  public String imie;
-  public String nazwisko;
-  public int wiek;
+  private String imie;
+  private int wiek;
+  private String dataUrodzenia;
 
-  public Student(String imie, String nazwisko, int wiek) {
+  public Student(String imie, int wiek, String dataUrodzenia) {
     this.imie = imie;
-    this.nazwisko = nazwisko;
     this.wiek = wiek;
+    this.dataUrodzenia = dataUrodzenia;
+  }
+
+  public String getImie() {
+    return imie;
+  }
+
+  public int getWiek() {
+    return wiek;
+  }
+
+  public String getDataUrodzenia() {
+    return dataUrodzenia;
+  }
+
+  public String toString() {
+    return "Student: " + imie + " " + wiek + " " + dataUrodzenia;
   }
 }
